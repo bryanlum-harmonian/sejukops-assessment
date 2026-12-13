@@ -1,0 +1,23 @@
+# Local dependencies/build output
+node_modules
+.next
+out
+.vercel
+.git
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+supabase/.temp
+supabase/.branches
+
+# Test artifacts
+coverage
+test-results
+playwright-report
+*.tsbuildinfo
+
+# OS
+.DS_Store

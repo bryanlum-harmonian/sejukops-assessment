@@ -1,0 +1,75 @@
+name: CI
+
+# Two independent jobs: fast static checks plus unit tests, and the database-backed suite against a
+# throw-away local Supabase stack (Docker is available on the hosted runner). No hosted project, secret or
+# paid service is used by either job.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Typecheck, lint, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run validate:migrations
+      # Without a database the integration files skip themselves and print a notice saying so.
+      - run: npm test
+      - run: npm run build
+        env:
+          # Public, build-time values only. Nothing here is a real project or key.
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-build-placeholder
+
+  database-tests:
+    name: Database-backed tests (local Supabase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: supabase/setup-cli@v1
+        with:
+          # Pinned to the CLI version used for local development and these tests.
+          version: 2.122.1
+      - name: Start the local Supabase stack and apply the migrations
+        run: |
+          supabase start
+          supabase db reset --local
+      - name: Export the local stack settings for the seed and the tests
+        run: |
+          eval "$(supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
+          SEED_PASSWORD="ci-$(openssl rand -hex 12)"
+          echo "::add-mask::$ANON_KEY"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          echo "::add-mask::$SEED_PASSWORD"
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "SEED_USER_PASSWORD=$SEED_PASSWORD"
+          } >> "$GITHUB_ENV"
+      - run: npm run db:seed
+      - run: npm run test:integration

@@ -1,0 +1,59 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1226 >>
+stream
+BT /F2 16 Tf 50 790 Td (Sejuk Sejuk Service Sdn Bhd) Tj ET
+BT /F1 9 Tf 50 776 Td (Synthetic sample for testing SejukOps. Not a real business document; no real customer data.) Tj ET
+BT /F2 20 Tf 50 730 Td (SERVICE INVOICE) Tj ET
+BT /F1 11 Tf 50 700 Td (Invoice No: INV-SAMPLE-0001) Tj ET
+BT /F1 11 Tf 50 684 Td (Date: 12 December 2026) Tj ET
+BT /F2 12 Tf 50 650 Td (Bill to) Tj ET
+BT /F1 11 Tf 50 634 Td (Customer: Demo Customer Lim) Tj ET
+BT /F1 11 Tf 50 618 Td (Address: No. 1, Jalan Contoh 1, Shah Alam, Selangor) Tj ET
+BT /F2 12 Tf 50 584 Td (Service) Tj ET
+BT /F1 11 Tf 50 568 Td (Service type: Aircond cleaning) Tj ET
+BT /F1 11 Tf 50 552 Td (Service details: Chemical wash of two 1.5 HP wall-mounted units. Drain pipe flushed,) Tj ET
+BT /F1 11 Tf 50 536 Td (filters cleaned and cooling tested for 20 minutes.) Tj ET
+BT /F1 11 Tf 50 502 Td (Cleaning, 2 units x RM 100.00) Tj ET
+BT /F1 11 Tf 400 502 Td (RM 200.00) Tj ET
+BT /F1 11 Tf 50 486 Td (Drain pipe flushing) Tj ET
+BT /F1 11 Tf 406 486 Td (RM 40.00) Tj ET
+BT /F2 13 Tf 50 456 Td (Total amount: RM 240.00) Tj ET
+BT /F1 10 Tf 50 420 Td (Technician: Ali     Paid by: Cash) Tj ET
+BT /F1 9 Tf 50 80 Td (This document was generated for the SejukOps take-home demo.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Title (SejukOps synthetic sample service invoice) /Producer (SejukOps demo) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000001534 00000 n 
+0000001631 00000 n 
+0000001733 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1831
+%%EOF

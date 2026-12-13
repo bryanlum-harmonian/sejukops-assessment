@@ -1,0 +1,56 @@
+{
+  "name": "sejukops",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SejukOps — AI-assisted field service management for Sejuk Sejuk Service Sdn Bhd (fictional). Utopia technical assessment.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:integration": "node scripts/test-integration.mjs",
+    "test:watch": "vitest",
+    "validate:migrations": "node scripts/validate-migrations.mjs",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:seed": "node scripts/seed.mjs"
+  },
+  "overrides": {
+    "postcss": "8.5.34"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.750.0",
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.49.1",
+    "@vercel/oidc-aws-credentials-provider": "^4.0.0",
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "recharts": "^2.15.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.50.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "prettier": "^3.5.3",
+    "supabase": "^2.20.0",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}
